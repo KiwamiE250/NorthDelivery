@@ -1,0 +1,42 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Product {
+  id            Int     @id @default(autoincrement())
+  name          String
+  price         Float
+  unit          String
+  weightPerUnit Float
+  volumePerUnit Float
+  imageUrl      String?
+}
+
+model Trip {
+  id         Int      @id @default(autoincrement())
+  date       DateTime
+  maxWeight  Float    @default(4000)
+  maxVolume  Float    @default(16)
+  usedWeight Float    @default(0)
+  usedVolume Float    @default(0)
+  orders     Order[]
+}
+
+model Order {
+  id           Int      @id @default(autoincrement())
+  customerName String
+  phone        String
+  address      String
+  totalWeight  Float
+  totalVolume  Float
+  totalPrice   Float
+  status       String   @default("PENDING")
+  tripId       Int?
+  trip         Trip?    @relation(fields: [tripId], references: [id])
+  createdAt    DateTime @default(now())
+}
