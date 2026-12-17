@@ -9,17 +9,24 @@ export default async function Home() {
   const products = await prisma.product.findMany()
 
   return (
-    <main className="min-h-screen bg-gray-50 p-8">
-      <div className="max-w-5xl mx-auto">
-        <header className="mb-10 text-center relative">
-          <h1 className="text-4xl font-bold text-gray-900 mb-2">Доставка грузов в северные улусы</h1>
-          <p className="text-gray-600">Выберите товары для формирования заявки</p>
-          <a href="/track" className="absolute top-0 right-0 text-blue-600 font-medium hover:underline">
-            Отследить заявку
-          </a>
-        </header>
-        
-        {/* Передаем товары в клиентский компонент */}
+    <main className="page-shell">
+      <div className="content-container">
+        <section className="page-intro">
+          <div className="intro-copy">
+            <span className="eyebrow">Надёжная доставка</span>
+            <h1 className="page-title">Доставка грузов в северные улусы</h1>
+            <p className="page-lead">
+              Выберите товары, добавьте нестандартный груз при необходимости и оформите заявку.
+              Информация о весе и объёме поможет подобрать подходящий рейс.
+            </p>
+          </div>
+          <div className="intro-aside">
+            <span className="intro-aside-label">Сервис перевозок</span>
+            <span className="intro-aside-value">Якутск → Северные улусы</span>
+            <span className="intro-aside-note">Заявки и рейсы в одном месте</span>
+          </div>
+        </section>
+
         <ProductList initialProducts={products} />
       </div>
     </main>

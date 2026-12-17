@@ -105,23 +105,23 @@ export default function AdminDashboard({ initialOrders, initialTrips, allOrders 
   }
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+    <div className="admin-grid">
       {/* ЛЕВАЯ КОЛОНКА: Новые заявки */}
-      <div className="bg-white p-6 rounded-xl shadow-md h-fit">
-        <h2 className="text-xl font-bold mb-4 text-gray-900">Новые заявки ({orders.length})</h2>
+      <div className="admin-panel">
+        <h2 className="admin-panel-title">Новые заявки ({orders.length})</h2>
         <div className="space-y-4">
           {orders.length === 0 && <p className="text-gray-600">Нет новых заявок</p>}
           {orders.map((order) => (
-            <div key={order.id} className="border border-gray-200 p-4 rounded-lg bg-gray-50">
-              <p className="font-bold text-gray-900 text-lg">{order.customerName}</p>
-              <p className="text-sm text-gray-700">{order.phone} | {order.address}</p>
-              <p className="text-sm mt-2 text-gray-800">
+            <div key={order.id} className="admin-order-card">
+              <p className="admin-order-name">{order.customerName}</p>
+              <p className="admin-order-meta">{order.phone} | {order.address}</p>
+              <p className="admin-order-details">
                 Вес: <span className="font-semibold">{order.totalWeight.toFixed(2)} кг</span>, 
                 Объем: <span className="font-semibold">{order.totalVolume.toFixed(3)} м³</span>
               </p>
-              <p className="text-sm text-gray-800">Стоимость: <span className="font-semibold">{order.totalPrice} ₽</span></p>
+              <p className="admin-order-details">Стоимость: <span className="font-semibold">{order.totalPrice} ₽</span></p>
               
-              <div className="mt-3 flex gap-2 flex-wrap">
+              <div className="admin-actions">
                 {/* Кнопка автоподбора */}
                 <button
                   onClick={() => autoAssignOrder(order.id)}
@@ -147,18 +147,18 @@ export default function AdminDashboard({ initialOrders, initialTrips, allOrders 
       </div>
 
       {/* ПРАВАЯ КОЛОНКА: Рейсы */}
-      <div className="bg-white p-6 rounded-xl shadow-md h-fit">
-        <h2 className="text-xl font-bold mb-4 text-gray-900">Рейсы</h2>
+      <div className="admin-panel">
+        <h2 className="admin-panel-title">Рейсы</h2>
         
         {/* Форма создания рейса */}
-        <form onSubmit={createTrip} className="flex gap-2 mb-6">
+        <form onSubmit={createTrip} className="flex flex-col sm:flex-row gap-3 mb-6">
           <input 
             type="date" 
             value={newTripDate} 
             onChange={(e) => setNewTripDate(e.target.value)}
-            className="border border-gray-300 rounded p-2 text-gray-900 flex-1 focus:ring-blue-500 focus:border-blue-500"
+            className="border p-3 text-sm flex-1"
           />
-          <button type="submit" className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 font-medium transition-colors">
+          <button type="submit" className="bg-blue-600 text-white px-4 py-3">
             Создать рейс
           </button>
         </form>
@@ -172,29 +172,29 @@ export default function AdminDashboard({ initialOrders, initialTrips, allOrders 
             const tripOrders = allOrders.filter(o => o.tripId === trip.id)
             
             return (
-              <div key={trip.id} className="border border-gray-200 p-4 rounded-lg bg-gray-50">
+              <div key={trip.id} className="admin-trip-card">
                 <div className="flex justify-between items-center mb-2">
-                  <p className="font-bold text-gray-900 text-lg">Рейс от {new Date(trip.date).toLocaleDateString()}</p>
-                  <span className="text-sm font-medium text-green-700 bg-green-100 px-2 py-1 rounded">
+                  <p className="admin-order-name">Рейс от {new Date(trip.date).toLocaleDateString()}</p>
+                  <span className="trip-free">
                     Свободно: {freeWeight.toFixed(0)} кг / {freeVolume.toFixed(2)} м³
                   </span>
                 </div>
                 
                 {/* Полоска загрузки */}
-                <div className="w-full bg-gray-200 rounded-full h-2.5 mb-4">
+                <div className="trip-progress">
                   <div 
-                    className="bg-blue-600 h-2.5 rounded-full" 
+                    className="trip-progress-fill" 
                     style={{ width: `${Math.min((trip.usedWeight / trip.maxWeight) * 100, 100)}%` }}
                   ></div>
                 </div>
 
                 {/* Список заявок, назначенных на этот рейс */}
                 {tripOrders.length > 0 && (
-                  <div className="mt-2 pt-3 border-t border-gray-300">
+                  <div className="admin-assigned-list">
                     <p className="text-xs font-bold text-gray-700 mb-2 uppercase tracking-wide">Загружено:</p>
                     <ul className="space-y-1">
                       {tripOrders.map(o => (
-                        <li key={o.id} className="text-sm text-gray-800 flex justify-between items-center bg-white p-2 rounded border border-gray-100">
+                        <li key={o.id} className="admin-assigned-item">
                           <span>{o.customerName}</span>
                           <div className="flex items-center gap-2">
                             <span className="text-gray-500 font-medium">{o.totalWeight.toFixed(1)} кг</span>

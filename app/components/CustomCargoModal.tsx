@@ -20,8 +20,8 @@ export default function CustomCargoModal({ onClose, onAdd }: CustomCargoModalPro
   }
 
   return (
-    <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
-      <div className="bg-white p-6 rounded-xl shadow-2xl w-full max-w-md">
+    <div className="modal-backdrop fixed inset-0 flex items-center justify-center z-50 p-4">
+      <div className="modal-card bg-white p-6 w-full max-w-md">
         <h2 className="text-xl font-bold mb-4 text-gray-900">Добавить свой груз</h2>
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>

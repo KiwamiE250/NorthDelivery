@@ -69,8 +69,8 @@ export default function CheckoutForm({ cart, customCargos, products, onClose }: 
   }
 
   return (
-    <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
-      <div className="bg-white p-8 rounded-xl shadow-2xl w-full max-w-md">
+    <div className="modal-backdrop fixed inset-0 flex items-center justify-center z-50 p-4">
+      <div className="modal-card bg-white p-8 w-full max-w-md">
         <h2 className="text-2xl font-bold mb-4 text-gray-900">Оформление заявки</h2>
         
         <div className="mb-4 text-sm text-gray-700 space-y-1 bg-gray-50 p-3 rounded-lg">
